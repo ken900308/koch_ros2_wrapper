@@ -91,27 +91,34 @@ class KochLeaderFollower(Node):
     def publish_joint_states(self):
         # Publish leader arm joint states
         for arm_name, arm in self.robot.leader_arms.items():
-            pos_deg = np.array(arm.read("Present_Position"))
-            pos_rad = np.radians(pos_deg)
+            try:
+                pos_deg = np.array(arm.read("Present_Position"))
+                pos_rad = np.radians(pos_deg)
 
-            joint_state_msg = JointState()
-            joint_state_msg.header.stamp = self.get_clock().now().to_msg()
-            joint_state_msg.name = [f"{arm_name}_{joint}" for joint in arm.motors.keys()]
-            joint_state_msg.position = pos_rad.tolist()
+                joint_state_msg = JointState()
+                joint_state_msg.header.stamp = self.get_clock().now().to_msg()
+                joint_state_msg.name = [f"{arm_name}_{joint}" for joint in arm.motors.keys()]
+                joint_state_msg.position = pos_rad.tolist()
 
-            self.joint_state_publishers[arm_name].publish(joint_state_msg)
+                self.joint_state_publishers[arm_name].publish(joint_state_msg)
+            except:
+                self.get_logger().warning(f'\033[93m Unable to read position data of leader.\033[0m')
 
         # Publish follower arm joint states
         for arm_name, arm in self.robot.follower_arms.items():
-            pos_deg = np.array(arm.read("Present_Position"))
-            pos_rad = np.radians(pos_deg)
+            try:
+                pos_deg = np.array(arm.read("Present_Position"))
+                pos_rad = np.radians(pos_deg)
 
-            joint_state_msg = JointState()
-            joint_state_msg.header.stamp = self.get_clock().now().to_msg()
-            joint_state_msg.name = [f"{arm_name}_{joint}" for joint in arm.motors.keys()]
-            joint_state_msg.position = pos_rad.tolist()
+                joint_state_msg = JointState()
+                joint_state_msg.header.stamp = self.get_clock().now().to_msg()
+                joint_state_msg.name = [f"{arm_name}_{joint}" for joint in arm.motors.keys()]
+                joint_state_msg.position = pos_rad.tolist()
 
-            self.joint_state_publishers[arm_name].publish(joint_state_msg)
+                self.joint_state_publishers[arm_name].publish(joint_state_msg)
+            except:
+                self.get_logger().warning(f'\033[93m Unable to read position data of follower.\033[0m')
+
 
     def cb_joint_state(self, msg, arm_name):
         # Callback for follower arm joint states (subscribe)

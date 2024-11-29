@@ -62,17 +62,20 @@ class KochLeader(Node):
 
     def publish_joint_states(self):
         # Publish leader arm joint states
-        for arm_name, arm in self.robot.leader_arms.items():
-            pos_deg = np.array(arm.read("Present_Position"))
-            pos_rad = np.radians(pos_deg)
+        try:
+            for arm_name, arm in self.robot.leader_arms.items():
+                pos_deg = np.array(arm.read("Present_Position"))
+                pos_rad = np.radians(pos_deg)
 
-            joint_state_msg = JointState()
-            joint_state_msg.header.stamp = self.get_clock().now().to_msg()
-            joint_state_msg.name = [f"{arm_name}_{joint}" for joint in arm.motors.keys()]
-            joint_state_msg.position = pos_rad.tolist()
+                joint_state_msg = JointState()
+                joint_state_msg.header.stamp = self.get_clock().now().to_msg()
+                joint_state_msg.name = [f"{arm_name}_{joint}" for joint in arm.motors.keys()]
+                joint_state_msg.position = pos_rad.tolist()
 
-            self.joint_state_publishers[arm_name].publish(joint_state_msg)
-
+                self.joint_state_publishers[arm_name].publish(joint_state_msg)
+        except:
+            self.get_logger().warning(f'\033[93m Unable to read position data of leader.\033[0m')
+            
     # Override the destroy_node function of ROS 2 for cleanup
     def destroy_node(self): # for leader arm, we only need to disconnect the leader arm
         # Disconnect the robot
