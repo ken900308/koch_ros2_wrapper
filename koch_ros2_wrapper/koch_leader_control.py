@@ -10,7 +10,7 @@ import yaml
 class KochLeader(Node):
     def __init__(self):
         super().__init__('leader_control_node')
-        self.get_logger().info('Leader Control Node started')
+        self.get_logger().info('\033[93mLeader Control Node started\033[0m')
 
         # Declare the parameter for the config file path
         self.declare_parameter('config_file', '/home/hrc/koch_robot_arm/ros2_ws/src/koch_ros2_wrapper/config/single_leader.yaml')
@@ -22,7 +22,7 @@ class KochLeader(Node):
                 config = yaml.safe_load(file)
                 self.get_logger().info(f'Loaded configuration from {config_file_path}')
         except Exception as e:
-            self.get_logger().error(f"Failed to load configuration file: {e}")
+            self.get_logger().error(f"\033[91mFailed to load configuration file: {e}\033[0m")
             return
 
         # Initialize leader arms
@@ -53,9 +53,9 @@ class KochLeader(Node):
                 calibration_dir="/home/hrc/koch_robot_arm/calibration/koch",
             )
             self.robot.connect()
-            self.get_logger().info('Robot successfully connected')
+            self.get_logger().info('\033[92mRobot successfully connected\033[0m')
         except Exception as e:
-            self.get_logger().error(f'Error during robot initialization or connection: {e}')
+            self.get_logger().error(f'\033[91mError during robot initialization or connection: {e}\033[0m')
 
         # Timer to publish at 50 Hz
         self.timer = self.create_timer(0.02, self.publish_joint_states)
@@ -83,9 +83,9 @@ class KochLeader(Node):
         if hasattr(self, 'robot') and self.robot:
             try:
                 self.robot.disconnect()
-                self.get_logger().info('Robot successfully disconnected.')
+                self.get_logger().info('\033[92mRobot successfully disconnected.\033[0m')
             except Exception as e:
-                self.get_logger().error(f'Error disconnecting robot: {e}')
+                self.get_logger().error(f'\033[91mError disconnecting robot: {e}\033[0m')
         super().destroy_node()
 
 def main(args=None):

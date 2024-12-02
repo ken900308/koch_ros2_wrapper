@@ -10,7 +10,7 @@ import yaml
 class KochLeaderFollower(Node):
     def __init__(self):
         super().__init__('leader_follower_control_node')
-        self.get_logger().info('Leader-Follower Control Node started')
+        self.get_logger().info('\033[93mLeader-Follower Control Node started\033[0m')
 
         # Declare the parameter for the config file path
         self.declare_parameter('config_file', '/home/hrc/koch_robot_arm/ros2_ws/src/koch_ros2_wrapper/config/single_leader_follower.yaml')
@@ -81,9 +81,9 @@ class KochLeaderFollower(Node):
                 calibration_dir="/home/hrc/koch_robot_arm/calibration/koch",
             )
             self.robot.connect()
-            self.get_logger().info('Robot successfully connected')
+            self.get_logger().info('\033[92mRobot successfully connected\033[0m')
         except Exception as e:
-            self.get_logger().error(f'Error during robot initialization or connection: {e}')
+            self.get_logger().error(f'\033[93mError during robot initialization or connection: {e}\033[0m')
 
         # Timer to publish at 50 Hz
         self.timer = self.create_timer(0.02, self.publish_joint_states)

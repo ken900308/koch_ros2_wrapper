@@ -63,7 +63,7 @@ class KochCalibration(Node):
                 calibration_dir="/home/hrc/koch_robot_arm/calibration/koch",
             )
             self.robot.connect()
-            self.get_logger().info('Robot successfully connected')
+            self.get_logger().info('\033[92mRobot successfully connected\033[0m')
         except Exception as e:
             self.get_logger().error(f'\033[91mError during robot initialization or connection: {e}\033[0m')
             
@@ -97,7 +97,7 @@ class KochCalibration(Node):
         if hasattr(self, 'robot') and self.robot:
             try:
                 self.robot.disconnect()
-                self.get_logger().info('Robot successfully disconnected.')
+                self.get_logger().info('\033[92mRobot successfully disconnected.\033[0m')
             except Exception as e:
                 self.get_logger().error(f'\033[91mError disconnecting robot: {e}\033[0m')
         

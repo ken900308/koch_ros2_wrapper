@@ -13,7 +13,7 @@ import os
 class KochROSWrapper(Node):
     def __init__(self):
         super().__init__('motor_controller_node')
-        self.get_logger().info('Motor Controller Node started')
+        self.get_logger().info('\033[93mMotor Controller Node started\033[0m')
 
         # Declare the parameter for the config file path
         self.declare_parameter('config_file', '/home/hrc/koch_robot_arm/ros2_ws/src/koch_ros2_wrapper/config/single_follower.yaml')
@@ -25,7 +25,7 @@ class KochROSWrapper(Node):
                 config = yaml.safe_load(file)
                 self.get_logger().info(f'Loaded configuration from {config_file_path}')
         except Exception as e:
-            self.get_logger().error(f"\033[91mFailed to load configuration file: {e}")
+            self.get_logger().error(f"\033[91mFailed to load configuration file: {e}\033[0m")
             return
         
         # Initialize follower arms based on config file
