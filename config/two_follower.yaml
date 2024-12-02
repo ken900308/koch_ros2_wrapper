@@ -1,4 +1,4 @@
-follower_arm:
+follower_arms:
   - name: "left_follower"
     port: "/dev/ttykoch_left_follower"
     motors:
