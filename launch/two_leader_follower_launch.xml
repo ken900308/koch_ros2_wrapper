@@ -1,0 +1,27 @@
+<launch>
+    <!-- Node 1: koch_leader_follower -->
+    <node
+        pkg="koch_ros2_wrapper"
+        exec="koch_leader_follower"
+        output="screen">
+        <param name="config_file" value="/home/hrc/koch_robot_arm/ros2_ws/src/koch_ros2_wrapper/config/two_leader_follower.yaml" />
+    </node>
+
+    <!-- Node 2: Relay left joint states -->
+    <node
+        pkg="topic_tools"
+        exec="relay"
+        output="log">
+        <remap from="/in" to="/left_leader/joint_states" />
+        <remap from="/out" to="/left_follower/joint_states_control" />
+    </node>
+
+    <!-- Node 3: Relay right joint states -->
+    <node
+        pkg="topic_tools"
+        exec="relay"
+        output="log">
+        <remap from="/in" to="/right_leader/joint_states" />
+        <remap from="/out" to="/right_follower/joint_states_control" />
+    </node>
+</launch>
