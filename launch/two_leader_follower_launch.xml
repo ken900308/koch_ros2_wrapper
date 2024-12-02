@@ -11,17 +11,13 @@
     <node
         pkg="topic_tools"
         exec="relay"
-        output="log">
-        <remap from="/in" to="/left_leader/joint_states" />
-        <remap from="/out" to="/left_follower/joint_states_control" />
-    </node>
+        args="/left_leader/joint_states /left_follower/joint_states_control"
+        output="log"/>
 
     <!-- Node 3: Relay right joint states -->
     <node
         pkg="topic_tools"
         exec="relay"
-        output="log">
-        <remap from="/in" to="/right_leader/joint_states" />
-        <remap from="/out" to="/right_follower/joint_states_control" />
-    </node>
+        args="/right_leader/joint_states /right_follower/joint_states_control"
+        output="log"/>
 </launch>
