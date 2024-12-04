@@ -48,7 +48,7 @@ class KochLeaderFollower(Node):
             self.joint_state_publishers[arm_name] = self.create_publisher(JointState, joint_state_topic, 10)
 
         # Initialize follower arms (publish and subscribe)
-        for arm_config in config['follower_arm']:
+        for arm_config in config['follower_arms']:
             arm_name = arm_config['name']
             port = arm_config['port']
             motors = arm_config['motors']
