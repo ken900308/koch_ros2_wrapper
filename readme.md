@@ -1,54 +1,57 @@
-# Koch 
-## Setup 
-### 0.Check the motor setup is complete
-You need to check the dynamixel motor ID and baud rate is correctly setup.  
-For hardware setup, you can check [koch_setup](https://github.com/hrc-pme/lerobot/blob/main/examples/7_get_started_with_real_robot.md) here.  
-### 1.set usb port to custom /ttyXXX instead of /ttyACMX
-Custom symlink for your USB device in the /dev directory, using udev rules. This allows the device to always appear with a unique name (e.g., /dev/tty_changeme) whenever it is connected. Here’s how to set it up:
+# Koch ROS2 Package
 
-1. Identify the Device Information: Plug in your USB device and run:
-```
-udevadm info -a -n /dev/ttyACM0
-```
-Look for attributes such as idVendor and idProduct, or other unique identifiers like serial if available. These can help create a specific rule for your device.
+## Setup Instructions
 
-2. Create a udev Rule: Open (or create) a new file for your custom rule:
-```
-sudo vim /etc/udev/rules.d/99-koch-arm.rules
+### Step 0: Verify Motor Setup
+Ensure the Dynamixel motor ID and baud rate are correctly configured. Refer to the [Koch Setup Guide](https://github.com/hrc-pme/lerobot/blob/main/examples/7_get_started_with_real_robot.md) for detailed hardware setup instructions.  
+⚠️ Important: you will need [dynamixel wizard 2.0](https://emanual.robotis.com/docs/en/software/dynamixel/dynamixel_wizard2/) for motor checking. 
 
-```
-3. Add a rule based on the attributes you found. For example:
-```
-SUBSYSTEM=="tty", ATTRS{idVendor}=="1234", ATTRS{idProduct}=="5678", ATTRS{serial}=="12345678", SYMLINK+="tty_changeme"
-# Replace 1234, 5678 and 12345678 with your device’s "idVendor", "idProduct" and "serial" values. This will create a symlink /dev/tty_changeme whenever the device is connected.
-```
+---
 
-4. Reload udev Rules and Test: After saving the rule file, reload the udev rules:
-```
-sudo udevadm control --reload-rules
-sudo udevadm trigger
-```
+### Step 1: Set Custom USB Port
+Create a custom symlink for your USB device in the `/dev` directory using `udev` rules. This ensures the device always appears with a unique name, such as `/dev/tty_changeme`.
 
-5. Now, when you reconnect the device, /dev/tty_changeme should appear alongside /dev/ttyACM0.
-```
-ls /dev/
-```
+1. **Identify the Device:**
+   ```bash
+   udevadm info -a -n /dev/ttyACM0
+   ```
+   Note attributes like `idVendor`, `idProduct`, or `serial`.
 
-### 2.Check arm setup yaml file
-Check the yaml file for correct setting of arm you arm using (single leader/follower arm or leader_follower arm)  
-E.g. In config/single_leader_follower.yaml
-```
-leader_arms: # Define the arm is leader or follower
-  - name: "left_leader" # name of the arm -> this will be the prefix of ros topic
-    port: "/dev/ttykoch_left_leader" # tty port of the arm (you need to do 1. to make custom port for the arm first)
-    motors: # motor setup of the arm
+2. **Create a udev Rule File:**
+   ```bash
+   sudo vim /etc/udev/rules.d/99-koch-arm.rules
+   ```
+3. **Add the idVendorRule:**
+   ```text
+   SUBSYSTEM=="tty", ATTRS{idVendor}=="1234", ATTRS{idProduct}=="5678", ATTRS{serial}=="12345678", SYMLINK+="tty_changeme"
+   ```
+   Replace `1234`, `5678`, and `12345678` with your device's attributes.  
+   Check [`.99-koch-arm.rules`](https://github.com/hrc-pme/koch_ros2_wrapper/blob/master/.99-koch-arm.rules) as example
+4. **Reload and Test:**
+   ```bash
+   sudo udevadm control --reload-rules
+   sudo udevadm trigger
+   ls /dev/
+   ```
+   Confirm `/dev/tty_changeme` appears.
+
+---
+
+### Step 2: Verify Arm Configuration
+Check the configuration YAML file for the correct arm setup. Example for a leader-follower arm configuration:
+
+```yaml
+leader_arms:
+  - name: "left_leader"
+    port: "/dev/ttykoch_left_leader"
+    motors:
       shoulder_pan: [1, "xl330-m077"]
       shoulder_lift: [2, "xl330-m077"]
       elbow_flex: [3, "xl330-m077"]
       wrist_flex: [4, "xl330-m077"]
       wrist_roll: [5, "xl330-m077"]
       gripper: [6, "xl330-m077"]
-follower_arm:
+follower_arms:
   - name: "left_follower"
     port: "/dev/ttykoch_left_follower"
     motors:
@@ -59,70 +62,86 @@ follower_arm:
       wrist_roll: [5, "xl330-m288"]
       gripper: [6, "xl330-m288"]
 ```
-### 3.Calibration arm 
-You need to ros2 run for calibration when using different arm & seting (for the first time use)
-```
+
+---
+
+### Step 3: Calibrate the Arm
+Run the following to calibrate the arm for the first use:
+```bash
 ros2 run koch_ros2_wrapper koch_calibration --ros-args -p config_file:="/path/to/your_custom_config.yaml"
 ```
-The calibration file will locate in ~/koch_robot_arm/calibration
+The calibration file will be saved to `~/koch_robot_arm/calibration`.
 
-## Reminder
-1. For ROS2 every file will build with an execution link, you must do "$ colcon build" under ~/koch_robot_arm/ros2_ws after you do any modification of any file under the rospackage.
-2. You need to load the parameter of the workspace with "$source $HOME/koch_robot_arm/ros2_ws/install/local_setup.bash" or "$source $HOME/koch_robot_arm/envirinment.sh" before you use the ros2 command.
-3. All the function are in ros2 docker please use run.sh turn on docker first.
+---
 
-## How to Run 
-Now here are three different setup (single_leader / single_follower / single_leader_follower) you can try.  
-Make sure you have run the calibration for different yaml setup before you running the how to run.
-### Setup 1: Single Leader
-For single leader, you can see the joint state topic shows the motor position of the leader arm.  
-#### Terminal 1:
-```
-# source environment.sh
-# ros2 run koch_ros2_wrapper koch_leader_control --ros-args -p config_file:="/home/hrc/koch_robot_arm/ros2_ws/src/koch_ros2_wrapper/config/single_leader.yaml"
-```
-Remember to change single_leader.yaml to your own yaml file name.  
-#### Terminal2:
-```
-# source environment.sh
-# ros2 topic list # you will see topic like /left_leader/joint_states
-# ros2 topic echo /left_leader/joint_states 
-```
-Move the leader arm you can see the value is changing.
+## Reminders
+1. After modifying files in the ROS package, rebuild with:
+   ```bash
+  # cd ros2_ws  
+  # colcon build
+   ```
+2. Load the workspace parameters before running ROS commands:
+   ```bash
+   source environment.sh
+   ```
+---
 
-### Setup2: Single Follower
-For single follower, 2 topic will show up (one for robot current joint state, another for the goal motor joint position),and a rosservice will move the arm to zero position.  
-#### Terminal 1:
-```
-# source environment.sh
-# ros2 run koch_ros2_wrapper koch_follower_control --ros-args -p config_file:="/home/hrc/koch_robot_arm/ros2_ws/src/koch_ros2_wrapper/config/single_follower.yaml"
-```
-Remember to change single_follower.yaml to your own yaml file name.  
-#### Terminal2:
-```
-# source environment.sh
-# ros2 topic list # you will see topic like /left_follower/joint_states and /left_follower/joint_states_control
-# ros2 topic echo /left_follower/joint_states
-```
-Because the follower arm is locked by torque, so the value won't change largely.   
-#### Terminal3: call service to set the arm to zero positions.
-```
-# source environment.sh
-# ros2 service call ros2 service call /left_follower_reset_position_to_zero std_srvs/srv/Trigger 
-```
-You will see the arm will move to the zero position quickly.
+## How to Run
+### Setup Options
+Now we have three example of koch leader-follower arm set.
+1. **Single Leader**
+2. **Single Follower**
+3. **Single Leader-Follower**
 
-### Setup3: Single Leader Follower
-For single leader follower, you can use the leader arm to control follower arm via ros message.  
-#### Terminal1: 
+Ensure calibration is complete before running setup.
+
+### Running with Unity
+Start a ROSBridge server for Unity integration:
+```bash
+source environment.sh
+ros2 launch rosbridge_server rosbridge_websocket_launch.xml
 ```
-# source environment.sh
-# ros2 run koch_ros2_wrapper koch_leader_follower --ros-args -p config_file:="/home/hrc/koch_robot_arm/ros2_ws/src/koch_ros2_wrapper/config/single_leader_follower.yaml"
-```
-#### Terminal2:
-```
-# source environment.sh
-# ros2 run topic_tools relay /left_leader/joint_states /left_follower/joint_states_control
-```
-Topic relay will send the message of /left_leader/joint_states to /left_follower/joint_states_control  
-Then you can move the leader to control the follower
+Verify the server starts on port `9090`.(Terminal will have info: server on 9090) 
+
+#### Single Leader
+1. Terminal1 **Run Control Node:**
+   ```bash
+   ros2 run koch_ros2_wrapper koch_leader_control --ros-args -p config_file:="/path/to/single_leader.yaml"
+   e.g. ros2 run koch_ros2_wrapper koch_leader_control --ros-args -p config_file:="/home/$USER/koch_robot_arm/ros2_ws/src/koch_ros2_wrapper/config/single_leader.yaml"
+   ```
+2. Terminal2 **Verify Joint States:**
+   ```bash
+   ros2 topic echo /left_leader/joint_states
+   ```
+
+#### Single Follower
+1. Terminal1 **Run Control Node:**
+   ```bash
+   ros2 run koch_ros2_wrapper koch_follower_control --ros-args -p config_file:="/path/to/single_follower.yaml"
+   ```
+2. Terminal2 **Verify Topics:**
+   ```bash
+   ros2 topic echo /left_follower/joint_states
+   ```
+3. Terminal3 **Reset Position:**
+   ```bash
+   ros2 service call /left_follower_reset_position_to_zero std_srvs/srv/Trigger
+   ```
+
+#### Single Leader-Follower
+1. Terminal1 **Run Leader-Follower Node:**
+   ```bash
+   ros2 run koch_ros2_wrapper koch_leader_follower --ros-args -p config_file:="/path/to/single_leader_follower.yaml"
+   ```
+2. Terminal2 **Relay Joint States:**
+   ```bash
+   ros2 run topic_tools relay /left_leader/joint_states /left_follower/joint_states_control
+   ```
+Move the leader arm to control the follower arm.
+
+---
+
+## Notes
+- Customize YAML files for specific configurations.
+- Confirm proper calibration before running any control setup.
+- ⚠️ Check you have done `source environment.sh` when you open a new terminal, or you have done `source set_env_param.sh` in 1st terminal to set the parameter into ~/.bashrc 
