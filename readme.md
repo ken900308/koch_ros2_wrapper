@@ -77,8 +77,8 @@ The calibration file will be saved to `~/koch_robot_arm/calibration`.
 ## Reminders
 1. After modifying files in the ROS package, rebuild with:
    ```bash
-  # cd ros2_ws  
-  # colcon build
+   cd ros2_ws  
+   colcon build
    ```
 2. Load the workspace parameters before running ROS commands:
    ```bash
