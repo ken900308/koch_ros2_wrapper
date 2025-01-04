@@ -30,7 +30,7 @@ class VRArmControl(Node):
             arm_name = arm_config['name']
 
             # Create a subscriber for the VR input data
-            vr_input_topic = f'{arm_name}/joint_state_control_vr'
+            vr_input_topic = f'{arm_name}/joint_states_control_vr'
             self.joint_state_subscribers[arm_name] = self.create_subscription(
                 JointState,
                 vr_input_topic,
@@ -39,7 +39,7 @@ class VRArmControl(Node):
             )
 
             # Create a publisher for the corrected joint data
-            control_output_topic = f'{arm_name}/joint_state_control'
+            control_output_topic = f'{arm_name}/joint_states_control'
             self.joint_state_publishers[arm_name] = self.create_publisher(JointState, control_output_topic, 10)
 
             self.get_logger().info(f"Initialized VR input topic '{vr_input_topic}' and control output topic '{control_output_topic}' for arm '{arm_name}'")
