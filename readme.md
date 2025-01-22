@@ -78,12 +78,13 @@ The calibration file will be saved to `~/koch_robot_arm/calibration`.
 1. After modifying files in the ROS package, rebuild with:
    ```bash
    cd ros2_ws  
-   colcon build
+   colcon build --packages-select koch_ros2_wrapper
    ```
-2. Load the workspace parameters before running ROS commands:
+2. Load the workspace parameters before running ROS commands: (150 is the ROS_DOMAIN ID)
    ```bash
-   source environment.sh
+   source environment.sh 150
    ```
+3. ⚠️ Name of launch file need to **XXX_OOO_launch.py**
 ---
 
 ## How to Run
@@ -139,6 +140,19 @@ Verify the server starts on port `9090`.(Terminal will have info: server on 9090
    ```
 Move the leader arm to control the follower arm.
 
+---
+### RUN With Camera
+Now we have some launch file to run with koch.  
+check the launch folder for different kinds of launch file.  
+⚠️ Reminder: Name of launch file need to **XXX_OOO_launch.py**
+1. launch 1 camera (only 1 camera can use)
+```
+ros2 run realsense2_camera rs_launch.py 
+```
+2. launch specific camera with serial_no
+```
+ros2 run realsense2_camera rs_far_launch.py
+```
 ---
 
 ## Notes
