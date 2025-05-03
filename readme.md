@@ -38,7 +38,7 @@ Create a custom symlink for your USB device in the `/dev` directory using `udev`
 ---
 
 ### Step 2: Verify Arm Configuration
-Check the configuration YAML file for the correct arm setup. Example for a leader-follower arm configuration
+Check the configuration YAML file for the correct arm setup. Example for a leader-follower arm configuration:
 
 ```yaml
 leader_arms:
