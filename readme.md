@@ -159,3 +159,34 @@ ros2 run realsense2_camera rs_far_launch.py
 - Customize YAML files for specific configurations.
 - Confirm proper calibration before running any control setup.
 - ⚠️ Check you have done `source environment.sh` when you open a new terminal, or you have done `source set_env_param.sh` in 1st terminal to set the parameter into ~/.bashrc 
+
+
+## Starting VR Control
+
+To launch the VR control setup, open three separate terminals:
+
+**Terminal 1: Follower Control**  
+```bash
+source cpu_run.sh
+source environment.sh 150
+ros2 run koch_ros2_wrapper koch_follower_control \
+  --ros-args -p config_file:="/home/hrc/koch_robot_arm/ros2_ws/src/koch_ros2_wrapper/config/single_follower.yaml"
+```
+
+**Terminal 2: ROSBridge Server**
+```bash
+source cpu_run.sh
+source environment.sh 150
+ros2 launch rosbridge_server rosbridge_websocket_launch.xml
+```
+
+**Terminal 3: VR Control Node**
+```bash
+source cpu_run.sh
+source environment.sh 150
+ros2 run koch_ros2_wrapper koch_vr_control \
+  --ros-args -p config_file:="/home/hrc/koch_robot_arm/ros2_ws/src/koch_ros2_wrapper/config/single_follower.yaml"
+```
+
+Tip: Make sure all paths and ROS_DOMAIN (150) match your environment.
+You should see the follower arm move in response to your VR controller inputs.
