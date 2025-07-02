@@ -155,12 +155,6 @@ ros2 run realsense2_camera rs_far_launch.py
 ```
 ---
 
-## Notes
-- Customize YAML files for specific configurations.
-- Confirm proper calibration before running any control setup.
-- ⚠️ Check you have done `source environment.sh` when you open a new terminal, or you have done `source set_env_param.sh` in 1st terminal to set the parameter into ~/.bashrc 
-
-
 ## Starting VR Control
 
 To launch the VR control setup, open three separate terminals:
@@ -190,3 +184,9 @@ ros2 run koch_ros2_wrapper koch_vr_control \
 
 Tip: Make sure all paths and ROS_DOMAIN (150) match your environment.
 You should see the follower arm move in response to your VR controller inputs.
+
+## Notes
+- Customize YAML files for specific configurations.
+- Confirm proper calibration before running any control setup.
+- ⚠️ Check you have done `source environment.sh` when you open a new terminal, or you have done `source set_env_param.sh` in 1st terminal to set the parameter into ~/.bashrc 
+- Note that the config_file path is correct.
