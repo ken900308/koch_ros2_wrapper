@@ -164,7 +164,7 @@ To launch the VR control setup, open three separate terminals:
 source cpu_run.sh
 source environment.sh 150
 ros2 run koch_ros2_wrapper koch_follower_control \
-  --ros-args -p config_file:="/home/hrc/koch_robot_arm/ros2_ws/src/koch_ros2_wrapper/config/single_follower.yaml"
+  --ros-args -p config_file:="/home/hrc/koch_robot_arm/ros2_ws/src/koch_ros2_wrapper/config/two_follower.yaml"
 ```
 
 **Terminal 2: ROSBridge Server**
@@ -179,7 +179,7 @@ ros2 launch rosbridge_server rosbridge_websocket_launch.xml
 source cpu_run.sh
 source environment.sh 150
 ros2 run koch_ros2_wrapper koch_vr_control \
-  --ros-args -p config_file:="/home/hrc/koch_robot_arm/ros2_ws/src/koch_ros2_wrapper/config/single_follower.yaml"
+  --ros-args -p config_file:="/home/hrc/koch_robot_arm/ros2_ws/src/koch_ros2_wrapper/config/two_follower.yaml"
 ```
 
 Tip: Make sure all paths and ROS_DOMAIN (150) match your environment.
