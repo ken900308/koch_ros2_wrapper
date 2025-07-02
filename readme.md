@@ -189,4 +189,4 @@ You should see the follower arm move in response to your VR controller inputs.
 - Customize YAML files for specific configurations.
 - Confirm proper calibration before running any control setup.
 - ⚠️ Check you have done `source environment.sh` when you open a new terminal, or you have done `source set_env_param.sh` in 1st terminal to set the parameter into ~/.bashrc 
-- Note that the config_file path is correct.
+- Make sure the path to config_file is correct.
